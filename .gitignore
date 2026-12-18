@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+node_modules/
+runs/
+python_training/reference/results/
+python_training/data/
+python_training/results/
+*.part
+.env

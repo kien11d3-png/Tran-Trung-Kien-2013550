@@ -1,0 +1,31 @@
+{
+  "room": [
+    6,
+    4
+  ],
+  "anchors": [
+    [
+      0,
+      0
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      4
+    ],
+    [
+      0,
+      4
+    ]
+  ],
+  "frames": 120,
+  "seed": 42,
+  "noise_ns": 0.3,
+  "nlos_probability": 0.1,
+  "nlos_bias_ns": 2,
+  "dropout": 0.05,
+  "duration_s": 20
+}

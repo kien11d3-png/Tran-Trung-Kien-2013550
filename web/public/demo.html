@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+
+<html data-ui-mode="normal" lang="vi"><head><script src="/ui-mode.js?v=8"></script><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>U-FusePF | Demo Đề tài 5</title><link href="/style.css" rel="stylesheet"/><link href="/ui-mode.css?v=9" rel="stylesheet"/><script src="/session-ui.js?v=1"></script></head><body>
+<header class="topbar"><div class="topbar-inner"><a class="brand" href="/demo.html"><span class="brand-mark">◉</span><span><strong>U-FusePF</strong><small>RADAR CONSOLE</small></span></a><nav aria-label="Điều hướng chính"><a aria-current="page" href="/demo.html">Tổng quan</a><a href="/modes.html">Thiết bị</a><a href="/active.html">Mode 1</a><a href="/">Mode 2</a><a href="/light.html">Mode 3</a><a href="/motion.html">Mode 4</a><a href="/fixed-motion.html">Mode 5</a><a data-dev-only="" href="/diagnostics.html">Chẩn đoán</a><a data-dev-only="" href="/radio.html">Radio</a><a data-dev-only="" href="/replay.html">Replay</a></nav><span class="session-indicator" data-dev-only="">ĐỀ TÀI 5</span><div class="ui-switch"><button aria-label="Bật Developer Mode" aria-pressed="false" id="ui-mode-toggle" title="Chuyển giữa Normal Mode và Developer Mode" type="button"><span aria-hidden="true" class="ui-switch-dot"></span><span id="ui-mode-label">Normal Mode</span><span id="ui-mode-action">Bật Dev</span></button></div></div></header>
+<main class="workspace-home">
+<section class="workspace-intro">
+<div class="workspace-intro-copy">
+<p class="workspace-kicker">Đồ án tốt nghiệp · Trần Trung Kiên</p>
+<h1>Radar UWB đa tĩnh</h1>
+<p>Hệ thống phát hiện và theo dõi người bằng bốn thiết bị ESP32–DW1000. Chọn chế độ đo phù hợp với bố trí phần cứng.</p>
+<div class="form-actions"><a class="button primary" href="/modes.html">Thiết lập thiết bị</a><a class="button secondary" href="/fixed-motion.html">Theo dõi chuyển động</a></div>
+</div>
+<div class="workspace-diagram" aria-label="Bốn node cố định và sáu đường truyền trong chế độ passive">
+<div class="room-preview"><div class="room-cross"></div><span class="room-node n0">0</span><span class="room-node n1">1</span><span class="room-node n2">2</span><span class="room-node n4">4</span><span class="room-target"></span></div>
+<p>Sơ đồ bố trí Passive · 4 node, 6 đường truyền</p>
+</div>
+</section>
+<section class="workspace-modes">
+<div class="panel-head"><div><h2>Chế độ vận hành</h2><p>Dừng phiên hiện tại trước khi chuyển chế độ hoặc thay đổi vị trí thiết bị.</p></div></div>
+<div class="ui-mode-grid">
+<a class="ui-mode-card" href="/active.html"><span class="mode-tag">Mode 1 · Active</span><strong>Định vị có Tag</strong><span>Ba Anchor cố định và một Tag di động. Định vị 2D bằng phép đo TWR.</span><span class="mode-open">Mở theo dõi →</span></a>
+<a class="ui-mode-card" href="/"><span class="mode-tag">Mode 2 · Passive</span><strong>Radar không cần Tag</strong><span>Bốn node cố định, sáu đường truyền CIR; theo dõi người không mang thiết bị.</span><span class="mode-open">Mở theo dõi →</span></a>
+<a class="ui-mode-card" href="/light.html"><span class="mode-tag">Mode 3 · Sensing</span><strong>Phát hiện vùng</strong><span>Phát hiện biến đổi tín hiệu từ phép thu một chiều.</span><span class="mode-open">Mở theo dõi →</span></a>
+<a class="ui-mode-card" href="/motion.html"><span class="mode-tag">Mode 4 · Sensing</span><strong>Giám sát chuyển động</strong><span>Đánh giá vùng chuyển động qua các phép đo giữa node.</span><span class="mode-open">Mở theo dõi →</span></a>
+<a class="ui-mode-card" href="/fixed-motion.html"><span class="mode-tag">Mode 5 · Fixed Tag</span><strong>Theo dõi chuyển động 2D</strong><span>Tag cố định, hiệu chuẩn nền trước khi ước lượng chuyển động không mang Tag.</span><span class="mode-open">Mở theo dõi →</span></a>
+</div>
+</section>
+<section class="workspace-research" data-dev-only><h2>Nghiên cứu và kiểm tra</h2><div class="form-actions"><a class="button secondary" href="/diagnostics.html">Chẩn đoán kết nối</a><a class="button secondary" href="/radio.html">Kiểm tra radio</a><a class="button secondary" href="/replay.html">Replay dữ liệu đo</a></div></section>
+<footer><strong>U-FusePF</strong><p>Hệ thống thực nghiệm UWB · Trần Trung Kiên</p></footer>
+</main></body></html>

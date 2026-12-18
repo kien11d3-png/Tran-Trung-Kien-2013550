@@ -1,0 +1,13 @@
+'use strict';
+const ids=[0,1,2,4],$=id=>document.getElementById(id),key='uwb-node-ips-v1',tagKey='uwb-active-tag-id';
+let saved=[];try{saved=JSON.parse(localStorage.getItem(key)||'[]')}catch{};
+$('tag').value=String(ids.includes(Number(localStorage.getItem(tagKey)))&&localStorage.getItem(tagKey)!==null?Number(localStorage.getItem(tagKey)):4);
+ids.forEach((id,i)=>{const l=document.createElement('label'),x=document.createElement('input');l.textContent=`ESP32 Node ${id} `;x.id='ip'+id;x.value=saved?.[i]||['192.168.1.45','192.168.1.46','192.168.1.44','192.168.1.43'][i];x.placeholder='192.168.1.100';x.oninput=()=>{$('next').hidden=true;};l.append(x);$('nodes').append(l);});
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const valid=s=>/^(\d{1,3}\.){3}\d{1,3}$/.test(s)&&s.split('.').every(x=>+x<=255)&&(/^(10\.|192\.168\.)/.test(s)||(/^172\./.test(s)&&+s.split('.')[1]>=16&&+s.split('.')[1]<=31));
+async function req(ip,path,opt={}){const r=await fetch('http://'+ip+path,{cache:'no-store',signal:AbortSignal.timeout(5000),...opt});if(!r.ok)throw Error('HTTP '+r.status);return r.json();}
+function preview(){const tag=Number($('tag').value);$('role-preview').textContent=`Active: Node ${tag} = mobile Tag · Nodes ${ids.filter(x=>x!==tag).join(', ')} = fixed Anchors. Passive: all four fixed.`;}
+$('tag').onchange=()=>{preview();$('next').hidden=true;};preview();
+async function modeTools(){return import('/device-mode.mjs');}
+async function switchMode(mode){$('fixed').disabled=$('active').disabled=$('passive').disabled=$('tag').disabled=true;$('next').hidden=true;const ips=ids.map(id=>$('ip'+id).value.trim()),tag=Number($('tag').value);ids.forEach(id=>$('ip'+id).disabled=true);try{if(!ips.every(valid)||new Set(ips).size!==4||!ids.includes(tag))throw Error('Enter four distinct private IPv4 addresses and select a Tag.');const m=await modeTools();m.stopOtherTabs();$('status').textContent='Checking all four boards…';let boards=await m.identify(ips);const changed=!boards.every(b=>m.matches(b.h,b.h.id,mode,tag));boards=await m.synchronize(boards,mode,tag,{report:t=>$('status').textContent=t});m.saveConfiguration(boards,tag,changed);boards.forEach(b=>$('ip'+b.h.id).value=b.ip);$('status').textContent=boards.map(b=>`Node ${b.h.id}: ${b.h.mode} / ${b.h.role} / Tag ${b.h.tag_id}`).join('\n');const a=$('next');a.href=mode==='fixed'?'/fixed-motion.html':mode==='active'?'/active.html':'/';a.hidden=false;}catch(e){$('status').textContent=e.message;}finally{$('fixed').disabled=$('active').disabled=$('passive').disabled=$('tag').disabled=false;ids.forEach(id=>$('ip'+id).disabled=false);}}
+$('fixed').onclick=()=>switchMode('fixed');$('active').onclick=()=>switchMode('active');$('passive').onclick=()=>switchMode('passive');
